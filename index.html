@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Birthday Counter</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1 id="heading">Birthday Counter</h1>
+
+        <p>Welcome to the Birthday Counter!</p>
+
+            <div class="input">
+                <label for="birthdate">Enter your birthdate:</label>
+                <input type="date" id="birthdate" name="birthdate"><br><br>
+                <button id="calculate-btn" onclick="calculateDays()">Calculate</button>
+            </div>
+        <div class="days">
+            <p id="result"></p>
+        </div>
+
+    </body>
+    <script>
+        function calculateDays() {
+            const birthdateInput = document.getElementById('birthdate').value;
+            const resultElement = document.getElementById('result');
+
+            const birthdate = new Date(birthdateInput);
+            const today = new Date();
+
+            const timeDifference = birthdate - today;
+            const daysUntilBirthday = Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
+
+            resultElement.textContent = `There are ${daysUntilBirthday} days until your next birthday!`;
+        }
+    </script>
+</html>
