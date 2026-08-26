@@ -1,36 +1,45 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Birthday Counter</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <h1 id="heading">Birthday Counter</h1>
+<head>
+  <title>My Birthday Countdown Checker</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
 
-        <p>Welcome to the Birthday Counter!</p>
+<body>
 
-            <div class="input">
-                <label for="birthdate">Enter your birthdate:</label>
-                <input type="date" id="birthdate" name="birthdate"><br><br>
-                <button id="calculate-btn" onclick="calculateDays()">Calculate</button>
-            </div>
-        <div class="days">
-            <p id="result"></p>
-        </div>
 
-    </body>
-    <script>
-        function calculateDays() {
-            const birthdateInput = document.getElementById('birthdate').value;
-            const resultElement = document.getElementById('result');
+  <div class="birthday-card">
 
-            const birthdate = new Date(birthdateInput);
-            const today = new Date();
 
-            const timeDifference = birthdate - today;
-            const daysUntilBirthday = Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
+    <div class="emoji">Birthday Time</div>
 
-            resultElement.textContent = `There are ${daysUntilBirthday} days until your next birthday!`;
-        }
-    </script>
+
+    <h1>My Birthday Countdown Checker</h1>
+
+
+    <p>
+      Click the button to check how many days are left for the birthday celebration.
+    </p>
+
+
+    <button onclick="checkBirthday()">Check Birthday Countdown</button>
+
+
+    <h2>Days Left</h2>
+    <div id="daysBox">?</div>
+
+
+    <div class="info-box">
+      <h2>Birthday Result</h2>
+      <p id="result"></p>
+    </div>
+
+
+    <div class="info-box">
+      <h2>Countdown Review</h2>
+      <p id="countdown"></p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
 </html>
